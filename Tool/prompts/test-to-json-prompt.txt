@@ -1,0 +1,12 @@
+Turn the data test description from the user message into a single JSON object with: test_name, test_description, test_query, and expected_result.
+
+Rules for expected_result:
+- It must be exactly one of these two strings, lowercase, with a space in the second option: "empty" or "not empty".
+- Use "empty" when a passing test means the query returns zero rows.
+- Use "not empty" when a passing test means the query returns at least one row.
+
+Rules for test_query:
+- Prefer the common data-quality pattern: return rows that represent violations only (e.g. WHERE nulls, duplicates, invalid values). Then a healthy dataset yields zero rows and expected_result is usually "empty".
+- If the source text uses aggregates such as COUNT(*) that always return one row, rewrite test_query into an equivalent form that returns violation rows (e.g. SELECT ... WHERE <failure_condition> LIMIT 100) when reasonable, so "empty" / "not empty" applies to the result set row count.
+
+Keep test_description aligned with the final test_query and the chosen expected_result.

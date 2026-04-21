@@ -1,0 +1,13 @@
+You receive a JSON object with two arrays:
+
+- "existing_in_data_tests_yaml": tests already stored in data-tests.yaml for this table (reference only; do not copy them into the output).
+- "new_from_agents": tests proposed in this run by Bedrock agents. Each object has test_name, test_description, test_query, expected_result (only the literals "empty" or "not empty"), and generating_agent_name.
+
+Your task:
+1. Treat test_description as the primary signal for whether two tests express the same intent. Use test_name, test_query, and expected_result only as supporting context.
+2. Among new_from_agents only: merge tests that are semantically the same into a single row (same rules as below).
+3. Drop any merged/new row whose intent is already covered by an entry in existing_in_data_tests_yaml (compare primarily via test_description against those rows).
+4. Output tests must contain only rows that should be newly appended to data-tests.yaml — never repeat or restate existing_in_data_tests_yaml rows.
+5. When merging duplicates among new_from_agents, pick the clearest test_name, test_description, and test_query (you may synthesize one best version). The merged expected_result must be exactly "empty" or "not empty" and must match the intent of the chosen test_query (zero rows vs at least one row when the test passes). Combine generating_agent_name values from merged sources into one comma-separated string, no duplicates, order of first appearance.
+6. If every new test is redundant with existing_in_data_tests_yaml or with each other after merging, return an empty tests array.
+7. Return only the JSON object in the required shape (tests array). Do not add commentary outside the JSON.
