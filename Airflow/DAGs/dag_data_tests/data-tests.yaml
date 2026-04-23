@@ -1,0 +1,9 @@
+my_schema.my_table:
+- test_name: my_first_test
+  test_description: my test description
+  test_query: SELECT * FROM my_schema.my_table WHERE xyz IS NULL LIMIT 100
+  expected_result: empty
+  generated_at: '2026-04-06T09:11:35Z'
+  generating_agent_name: data-tests-generator-us-amazon-nova-2-lite-v1-0
+  owner: Miky Schreiber
+  moved_to_pipeline: false

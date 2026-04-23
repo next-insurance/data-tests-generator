@@ -1,0 +1,18 @@
+The table <<table_name_here>> contains around 2 million rows.
+
+Here's a json which describes some of its columns and their descriptions:
+<table_description>
+
+</table_description>
+
+You can query the table to get sample data. ALWAYS add "limit 100" to the query.
+
+Think of and write a data quality test on this table. The test must be expressed so that a passing run is either:
+- an empty result set (zero rows), or
+- a non-empty result set (at least one row).
+
+Prefer the usual pattern: the SQL returns one row per violation (e.g. SELECT columns FROM the table WHERE <failure condition>). When the data is healthy, that query returns zero rows (empty). Only use the opposite (pass = non-empty) if the check naturally requires finding at least one qualifying row.
+
+Avoid queries that always return exactly one aggregate row (e.g. SELECT COUNT(*) ... as the only result) unless you rephrase them as rows that appear only when something is wrong or when a required property is missing.
+
+Include the test's purpose and the SQL query in your answer.
