@@ -66,6 +66,10 @@ resource "aws_bedrockagent_data_source" "redshift_staging" {
   data_source_configuration {
     type = "REDSHIFT_METADATA"
   }
+
+  lifecycle {
+    replace_triggered_by = [aws_bedrockagent_knowledge_base.redshift_staging]
+  }
 }
 
 #--------------------------------------------------------------
